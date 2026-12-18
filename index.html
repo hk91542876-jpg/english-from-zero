@@ -150,6 +150,18 @@ p{margin:8px 0}
 .pair .pc button.playing{background:var(--main);color:var(--on-main)}
 .credit{font-size:16px;font-weight:700;color:var(--muted);text-align:center;margin:14px 0 6px;letter-spacing:.3px}
 .newtag{font-size:14px;font-weight:800;padding:1px 8px;border-radius:10px;background:var(--main);color:var(--on-main);margin-left:6px;vertical-align:middle}
+
+/* v3: tablet / landscape layout */
+@media (min-width:820px){
+  body{font-size:20px}
+  #app{max-width:780px;padding:0 32px 48px}
+  #app.home{max-width:1180px}
+  .hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+  .hgrid .sec{margin-top:12px}
+  .grid{grid-template-columns:repeat(7,1fr)}
+  #sheet{max-width:780px}
+  #tour .box{max-width:560px}
+}
 </style>
 </head>
 <body>
@@ -295,7 +307,7 @@ function wcard(w){ // phonics word card
   var g=gloss(w,'ph',0)||['',''], key=wkey(w);
   return '<div class="wc"><div class="t"><div class="we">'+sent(w,'ph')+'</div><div class="wz">'+esc(g[0])+'</div></div><button data-a="wp" data-v="'+key+'|'+w+'">▶</button><button data-a="wps" data-v="'+key+'|'+w+'">🐢</button></div>';
 }
-function h(html){ closeSheet(); stopAudio(); app.innerHTML=html; window.scrollTo(0,0); }
+function h(html){ closeSheet(); stopAudio(); app.className=''; app.innerHTML=html; window.scrollTo(0,0); }
 function top(title,hint,noBack){
   return '<div class="top">'+(noBack?'':'<button class="back" data-a="back">← 返回</button>')+'<h1>'+esc(title)+'</h1></div>'+(hint?'<div class="hint"><b>👉 现在：</b><span>'+hint+'</span></div>':'');
 }
@@ -329,8 +341,8 @@ function home(){
   h('<div class="top"><h1>英语从零开口说</h1><button class="back" data-a="tour">怎么用？</button></div>'+
     '<div class="hint"><b>👉 现在：</b><span>'+(nl&&!doneToday?'点下面橙色的大按钮，开始今天的学习。':'今天做得很好！可以复习，也可以明天再来。')+'</span></div>'+
     '<div class="hello">'+greet()+'</div>'+
-    '<div class="stats"><div class="stat"><b>'+curStreak()+'</b><span>连续学习(天)</span></div><div class="stat"><b>'+learnedKeys().length+'</b><span>学会的句子</span></div><div class="stat"><b>'+pct+'%</b><span>总进度</span></div></div>'+
-    mainCard+
+    '<div class="hgrid"><div class="hcol">'+'<div class="stats"><div class="stat"><b>'+curStreak()+'</b><span>连续学习(天)</span></div><div class="stat"><b>'+learnedKeys().length+'</b><span>学会的句子</span></div><div class="stat"><b>'+pct+'%</b><span>总进度</span></div></div>'+
+    mainCard+'</div><div class="hcol">'+
     '<div class="sec">其他（想看再点）</div>'+
     '<button class="btn2" data-a="letters">🔤 26个字母<small>点字母听读音，还有小测验</small></button>'+
     '<button class="btn2" data-a="phon">🔡 拼读（字母怎么发音）<span class="newtag">新</span><small>元音、辅音、长短音，学会看字母读单词</small></button>'+
@@ -338,8 +350,9 @@ function home(){
     '<button class="btn2" data-a="dialogs">🎭 情景对话<small>听对话，或者自己扮演一个角色</small></button>'+
     '<button class="btn2" data-a="review">🔁 复习卡片<small>'+(due?'有 '+due+' 句该复习了':'把学过的句子再练一练')+'</small></button>'+
     '<button class="btn2" data-a="progress">📈 我的进度</button>'+
-    '<button class="btn2" data-a="howto">📖 学习方法和说明</button>'+
+    '<button class="btn2" data-a="howto">📖 学习方法和说明</button></div></div>'+
     '<div class="foot">进度保存在这个手机的浏览器里。换手机或清除浏览器数据，进度会重新开始。</div><div class="credit">Made by Muse &amp; JunHao</div>');
+  app.className='home';
 }
 function greet(){var hr=new Date().getHours();var g=hr<11?'早上好':hr<14?'中午好':hr<18?'下午好':'晚上好';return g+'！今天也一起开口说英语吧 🌷';}
 handlers.start=function(){ var nl=nextLesson(); if(nl) go(lessonIntro,nl.id); };
