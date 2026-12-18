@@ -13,3 +13,11 @@
 录音由 AI 语音合成生成，内容可能有个别读音不准，欢迎提 Issue。
 
 Made by Muse & JunHao
+
+
+## Gemini 版
+
+由 Google Gemini Agent 在本项目基础上改进的最终版，放在 `gemini/` 目录，共用根目录的 audio1–4.js 录音：
+https://hk91542876-jpg.github.io/english-from-zero/gemini/
+
+两个版本的学习进度分开保存，互不影响。
